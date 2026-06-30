@@ -5,12 +5,15 @@ import { MagneticButton } from "@/components/magnetic-button";
 import { Menu, X, Bitcoin } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const navLinks = [
-  { label: "Features", href: "#features" },
-  { label: "How it Works", href: "#how-it-works" },
-  { label: "Assets", href: "#trade" },
-  { label: "Security", href: "#security" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Fees", href: "/pricing" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -27,19 +30,17 @@ export function Navbar() {
 
   return (
     <motion.header
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "top-4 mx-4 rounded-2xl border border-white/10 bg-background/80 shadow-2xl shadow-black/20 backdrop-blur-2xl sm:mx-8 lg:mx-auto lg:left-1/2 lg:right-auto lg:w-[calc(100%-4rem)] lg:max-w-6xl lg:-translate-x-1/2"
-          : "border-b border-white/10 bg-background/60 backdrop-blur-2xl"
+          ? "border-white/10 bg-background/80 shadow-lg backdrop-blur-xl"
+          : "border-transparent bg-transparent"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
-          scrolled ? "h-12" : "h-16"
-        }`}
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 transition-all duration-300 sm:px-6 lg:px-8"
       >
         <a href="#" className="flex items-center gap-2 text-xl font-bold">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
@@ -51,30 +52,17 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a
+              <Link
                 href={link.href}
                 className="link-underline rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-muted-foreground hover:text-foreground"
-          >
-            Log in
-          </Button>
-          <MagneticButton strength={0.2}>
-            <Button size="sm" className="magnetic-glow">
-              Get Started
-            </Button>
-          </MagneticButton>
-        </div>
+
 
         <button
           className="rounded-lg p-2 text-foreground transition-colors hover:bg-white/5 md:hidden"
@@ -90,24 +78,17 @@ export function Navbar() {
           <ul className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <a
+                <Link
                   href={link.href}
                   className="block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-white/5 hover:text-foreground"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex flex-col gap-2">
-            <Button variant="outline" className="w-full">
-              Log in
-            </Button>
-            <MagneticButton strength={0.2} className="w-full">
-              <Button className="w-full magnetic-glow">Get Started</Button>
-            </MagneticButton>
-          </div>
+
         </div>
       )}
     </motion.header>

@@ -3,32 +3,26 @@
 import { motion } from "framer-motion";
 import { TextReveal } from "@/components/text-reveal";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { UserPlus, Wallet, ArrowRightLeft, TrendingUp } from "lucide-react";
+import { Wallet, ArrowRightLeft, HelpCircle } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: UserPlus,
-    title: "Create your account",
-    description: "Sign up in seconds. Verify your identity once and unlock the full platform.",
+    icon: Wallet,
+    title: "Get Bitcoin Wallet",
+    description: "If you don't already have a wallet and this is your first time dealing with crypto, we are here to help.",
   },
   {
     number: "02",
-    icon: Wallet,
-    title: "Fund your wallet",
-    description: "Connect a bank card, wire transfer, or existing crypto wallet with ease.",
+    icon: ArrowRightLeft,
+    title: "Buy or Sell Cryptocurrency",
+    description: "Make an Appointment and Walk in to our location and simply buy or sell Bitcoin and other Cryptocurrencies in person.",
   },
   {
     number: "03",
-    icon: ArrowRightLeft,
-    title: "Start trading",
-    description: "Buy and sell Bitcoin, Ethereum, and 200+ assets instantly and securely.",
-  },
-  {
-    number: "04",
-    icon: TrendingUp,
-    title: "Grow your portfolio",
-    description: "Track performance, set alerts, and build your future with powerful tools.",
+    icon: HelpCircle,
+    title: "We Are Here to Help",
+    description: "If you are new to cryptocurrency and have questions before you make a trade, don't hesitate to ask.",
   },
 ];
 
@@ -47,14 +41,14 @@ export function HowItWorks() {
             </div>
           </ScrollReveal>
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            <TextReveal delay={0.2}>Four steps to</TextReveal>{" "}
+            <TextReveal delay={0.2}>Three simple steps to</TextReveal>{" "}
             <TextReveal className="text-gradient-aurora" delay={0.4}>
-              crypto freedom
+              start your trade
             </TextReveal>
           </h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
@@ -73,7 +67,7 @@ export function HowItWorks() {
                     </div>
                     <h3 className="mb-3 text-xl font-semibold">{step.title}</h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      {step.description}
+                       {step.description}
                     </p>
                   </div>
                 </motion.div>

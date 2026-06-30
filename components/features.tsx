@@ -10,7 +10,7 @@ import {
   Wallet,
   Headphones,
   BarChart3,
-  ArrowDownToLine,
+  Globe,
   LucideIcon,
 } from "lucide-react";
 
@@ -20,39 +20,39 @@ const iconMap: Record<string, LucideIcon> = {
   Wallet,
   Headphones,
   BarChart3,
-  ArrowDownToLine,
+  Globe,
 };
 
 const features = [
   {
-    icon: "Zap",
-    title: "Lightning execution",
-    description: "Trades settle in milliseconds with smart order routing across global liquidity pools.",
+    icon: "Shield",
+    title: "First time buyers",
+    description: "Our staff is happy to answer your questions if this is the first time you are purchasing crypto.",
   },
   {
-    icon: "Shield",
-    title: "Military-grade security",
-    description: "End-to-end encryption, cold storage, and multi-signature wallets protect every asset.",
+    icon: "Globe",
+    title: "Area of Service",
+    description: "All BC including Lower Mainland, Vancouver, Port Coquitlam, Burnaby, Surrey, New Westminster.",
+  },
+  {
+    icon: "Zap",
+    title: "Payment Options",
+    description: "Cash, Email Transfer, Wire Transfer, Cryptocurrency.",
   },
   {
     icon: "Wallet",
-    title: "All your wallets, unified",
-    description: "Connect external wallets, bank accounts, and cards in one elegant dashboard.",
+    title: "Wallet Setup",
+    description: "We can help you setup your first crypto wallet.",
   },
   {
     icon: "BarChart3",
-    title: "Advanced analytics",
-    description: "Real-time portfolio insights, performance tracking, and customizable alerts.",
-  },
-  {
-    icon: "ArrowDownToLine",
-    title: "Recurring buys",
-    description: "Automate your strategy with scheduled purchases and dollar-cost averaging tools.",
+    title: "Affordable Rates",
+    description: "We offer best market value and reasonable fees.",
   },
   {
     icon: "Headphones",
-    title: "24/7 human support",
-    description: "Talk to real crypto specialists any time, anywhere, in your language.",
+    title: "High Liquidity",
+    description: "Fast access to high liquidity order book for top currency pairs.",
   },
 ];
 

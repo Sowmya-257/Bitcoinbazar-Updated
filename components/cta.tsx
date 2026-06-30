@@ -6,6 +6,7 @@ import { MagneticButton } from "@/components/magnetic-button";
 import { TextReveal } from "@/components/text-reveal";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function CTA() {
   return (
@@ -18,31 +19,34 @@ export function CTA() {
         <ScrollReveal animation="scale-in">
           <LiquidGlass className="p-12 sm:p-16 lg:p-20" intensity={0.4}>
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <TextReveal delay={0.2}>Start building your</TextReveal>
+              <TextReveal delay={0.2}>Get Started Today With</TextReveal>
               <br />
               <TextReveal className="text-gradient-aurora" delay={0.4}>
-                digital future today
+                Bitcoin and other Cryptos
               </TextReveal>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-              Join the world&apos;s most elegant crypto platform. No hidden fees,
-              no complex setup — just you and the future of money.
+              Book an appointment and walk in to our location and start trading cryptocurrency !
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <MagneticButton>
-                <Button size="lg" className="h-14 px-10 text-base magnetic-glow shine">
-                  Get Started Free
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
+                <Link href="/contact">
+                  <Button size="lg" className="h-14 px-10 text-base magnetic-glow shine">
+                    Contact Us
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
               </MagneticButton>
               <MagneticButton>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="h-14 border-white/10 bg-white/5 px-10 text-base backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-white/10"
-                >
-                  Talk to Sales
-                </Button>
+                <Link href="/pricing">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-14 border-white/10 bg-white/5 px-10 text-base backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-white/10"
+                  >
+                    Explore Rates
+                  </Button>
+                </Link>
               </MagneticButton>
             </div>
           </LiquidGlass>

@@ -1,12 +1,12 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { HeroDashboard } from "@/components/hero-dashboard";
 import { MagneticButton } from "@/components/magnetic-button";
 import { ParticleNetwork } from "@/components/particle-network";
 import { TextReveal } from "@/components/text-reveal";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles, Bitcoin, Shield, Zap, Globe } from "lucide-react";
+import Link from "next/link";
 
 const floatingCards = [
   { icon: Bitcoin, color: "#F7931A", top: "12%", left: "8%", delay: 0 },
@@ -46,36 +46,41 @@ export function Hero() {
         <div className="relative h-[800px] w-[800px] rounded-full bg-gradient-to-tr from-primary/20 via-amber-500/15 to-purple-500/20 blur-[140px] animate-spotlight-pulse" />
       </motion.div>
 
-      {/* Floating crypto cards */}
+      {/* Floating crypto cards - nested to separate scroll parallax from floating animation */}
       {floatingCards.map((card, index) => {
         const Icon = card.icon;
         return (
           <motion.div
             key={index}
-            className="pointer-events-none absolute z-20 hidden rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-2xl lg:block"
+            className="pointer-events-none absolute z-20 hidden lg:block"
             style={{
               top: card.top,
               left: card.left,
               right: card.right,
               y: y1,
-            }}
-            animate={{
-              y: [0, -16, 0],
-              rotate: [0, 3, -3, 0],
-            }}
-            transition={{
-              duration: 5 + index * 0.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: card.delay,
+              willChange: "transform",
             }}
           >
-            <div
-              className="flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg"
-              style={{ backgroundColor: card.color, boxShadow: `0 12px 30px -10px ${card.color}88` }}
+            <motion.div
+              className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-2xl"
+              animate={{
+                y: [0, -16, 0],
+                rotate: [0, 3, -3, 0],
+              }}
+              transition={{
+                duration: 5 + index * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: card.delay,
+              }}
             >
-              <Icon className="h-6 w-6" />
-            </div>
+              <div
+                className="flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-lg"
+                style={{ backgroundColor: card.color, boxShadow: `0 12px 30px -10px ${card.color}88` }}
+              >
+                <Icon className="h-6 w-6" />
+              </div>
+            </motion.div>
           </motion.div>
         );
       })}
@@ -88,14 +93,14 @@ export function Hero() {
           className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-medium text-primary backdrop-blur-xl"
         >
           <Sparkles className="h-4 w-4" />
-          <span>Next-generation crypto exchange</span>
+          <span>Bitcoin Exchange You can Trust</span>
         </motion.div>
 
-        <h1 className="text-6xl font-bold tracking-tight text-foreground sm:text-7xl md:text-8xl lg:text-9xl">
-          <TextReveal delay={0.2}>Your crypto.</TextReveal>
+        <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+          <TextReveal delay={0.2}>Bitcoin Exchange</TextReveal>
           <br />
           <TextReveal className="text-gradient-aurora" delay={0.4}>
-            Your future.
+            You can Trust
           </TextReveal>
         </h1>
 
@@ -105,8 +110,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
         >
-          A secure, elegant, and borderless platform to buy, sell, and manage digital assets.
-          Built for the future of money.
+          A place for everyone who wants to simply buy and sell Bitcoins and other cryptocurrencies in person. Walk in to our location and start trading in person.
         </motion.p>
 
         <motion.div
@@ -116,43 +120,25 @@ export function Hero() {
           className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
         >
           <MagneticButton>
-            <Button size="lg" className="h-14 px-10 text-base magnetic-glow shine">
-              Explore Platform
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="h-14 px-10 text-base magnetic-glow shine">
+                Contact Us
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </MagneticButton>
           <MagneticButton>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-14 border-white/10 bg-white/5 px-10 text-base backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-white/10"
-            >
-              Learn More
-            </Button>
+            <Link href="/pricing">
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-14 border-white/10 bg-white/5 px-10 text-base backdrop-blur-xl transition-all hover:border-primary/30 hover:bg-white/10"
+              >
+                Explore Rates
+              </Button>
+            </Link>
           </MagneticButton>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="mt-16 flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground"
-        >
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            200+ supported assets
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            2M+ active users
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            160+ countries
-          </span>
-        </motion.div>
-
-        <HeroDashboard />
       </div>
     </section>
   );
